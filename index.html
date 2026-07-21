@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+        height: 100vh;
+        padding: 0;
+        margin: 0;
+        background-color: #004643b5;
+        }
+        .container {
+    gap: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    align-content: flex-start;
+    justify-content: center;
+        }
+
+        .logo{
+                border-radius: 50%;
+    background-color: #ffffff;
+    color: #1f5e57;
+        }
+        .circle{
+                    padding: 50px 40px;
+                    display: flex;
+                    flex-direction: column;
+        }
+        .circle h2{
+                font-size: 2.5em;
+                font-family: sans-serif;
+    margin: 0;
+        }
+        .logo span{
+            font-family: sans-serif;
+            align-self: end;
+            font-weight: 600;
+            color: rgb(255, 227, 84);
+            margin-top: -8px;
+        }
+        .user-info p{
+                color: white;
+    font-family: sans-serif;
+    font-weight: 600;
+    margin: 14px 0;
+        }
+        .user-info input{
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: solid 1px white;
+            background-color: #00464321;
+            color: white;
+            outline: 0;
+            width: 322px;
+        }
+
+        .error-msg p span{
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background-color: #fbe182;
+        }
+        .error-msg p{
+            display: none;
+            gap: 5px;
+            align-items: center;
+            color: #fbe182;
+        }
+
+        .start-btn{
+               padding: 10px 120px;
+    border-radius: 14px;
+    border: 0;
+    background-color: #F8C660;
+    font-family: sans-serif;
+    font-weight: 600;
+    font-size: 1.2em;
+    color: #fff2e1;
+    cursor: pointer;
+    
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="logo">
+        <div class="circle">
+            <h2>Quiz</h2>
+            <span>Khelo</span>
+        </div>
+    </div>
+    <div class="user-info">
+        <div class="error-msg">
+        <p><span></span>Please Enter a Name</p>
+        </div>
+
+        <p>Enter your name</p>
+        <input type="text" name="" id="" placeholder="John Deh">
+    </div>
+    <div class="btn">
+        <button class="start-btn"> Start</button>
+    </div>
+    </div>
+    <script>
+        let startBtn = document.querySelector(".start-btn");
+        let userNameInput = document.querySelector("input");
+
+        startBtn.addEventListener("click", collectUserName);
+
+        function collectUserName(){
+            let errorMsg = document.querySelector(".error-msg p");
+            let errorMsgDiv = document.querySelector(".error-msg");
+            let userName = userNameInput.value;
+            if(userName !== ""){
+            errorMsg.style.display = "none"
+            localStorage.setItem("userName", userName);
+            userNameInput.value = "";
+            window.location.href = "welcome.html"
+            }
+            else{
+                errorMsg.style.display = "flex";
+                errorMsgDiv.prepend(errorMsg);
+            }
+        }
+    </script>
+</body>
+</html>
