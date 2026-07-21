@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            gap: 20px;
+            flex-direction: column;
+            align-items: center;
+            font-family: "poppins", Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            height: 100vh;
+            margin: 0;
+            background-color: #EFF0F3;
+        }
+        header{
+            padding: 10px;
+            text-align: center;
+        }
+        .circle-timer{
+            z-index: 1;
+        }
+        .circle{
+            position: relative;
+            z-index: 1;
+            margin-bottom: -4px;
+            border: 5px solid green;
+            margin: auto;
+            display: flex;
+            border-radius: 50%;
+            background-color: white;
+            height: 70px;
+            width: 70px;
+            align-items: center;
+            justify-content: center;
+            color: #00695C;
+            font-size: 1.4em;
+        }
+        .question-container{
+            margin-top: -49px;
+            display: flex;
+            align-items: center;
+            width: 380px;
+            height: 175px;
+            padding: 44px 30px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 1px 1px 10px rgb(201, 201, 201);
+        }
+        .question-container p{
+            margin: 0;
+            margin-bottom: 30px;
+        }
+        .answers{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .answer-card{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 380px;
+            height: 45px;
+            border-radius: 20px;
+            background-color: white;
+            padding: 10px 30px;
+        }
+        .nxt-btn{
+            padding-bottom: 30px;
+            
+        }
+        .next{
+            border: none;
+            width: 380px;
+            height: 60px;
+            color: white;
+            font-weight: 600;
+            background-color: #004643;
+            font-size: 1.2em;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        input{
+            align-self: center;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #004643b5;
+            border-radius: 10px;
+            display: flex;
+        }
+        input:checked{
+            background-color: #004643b5;
+        }
+        input:checked::before{
+                rotate: 45deg;
+    content: "";
+    width: 4px;
+    height: 7px;
+    border: solid white;
+    border-width: 0px 3px 3px 0px;
+    margin-left: 5px;
+    margin-top: 3px;
+        }
+        .correct{
+            background-color: #ABD1C6;
+            color: #004643;
+        }
+        .incorrect{
+            background-color: rgb(201, 165, 165);
+            color: rgb(78, 0, 0);
+        }
+        .correct-input:checked{
+            background-color: #004643;
+        }
+        .incorrect-input:checked{
+            background-color: rgb(136, 0, 0);
+
+        }
+    </style>
+</head>
+<body>
+    <header>7/10</header>
+    <div class="circle-timer">
+        <div class="circle">30</div>
+    </div>
+    <div class="question-container">
+        <p>In what year did the United States host the FIFA World Cup for the first time?</p>
+    </div>
+
+    <div class="answers">
+        <div class="answer-card correct">
+            1986
+            <input type="radio" name="answer" id="" class="correct-input">
+        </div>
+        <div class="answer-card incorrect">1994
+            <input type="radio" name="answer" id="" class="incorrect-input">
+        </div>
+        <div class="answer-card">2002
+            <input type="radio" name="answer" id="">
+        </div>
+        <div class="answer-card">2010
+            <input type="radio" name="answer" id="">
+        </div>
+    </div>
+    <div class="nxt-btn">
+        <button class="next">Next</button>
+    </div>
+<script>
+    let filteredQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let timerInterval = null;
+    let timeLeft = 30;
+    let quizData = [
+  {
+    title: "Which country is the only team to have played in every single FIFA World Cup tournament?",
+    answers: ["Brazil", "Germany", "Italy", "Argentina"],
+    correct: "Brazil",
+    subject: "Sports"
+  },
+  {
+    title: "What is the official length of a standard marathon?",
+    answers: ["26.2 miles", "24.5 miles", "25.0 miles", "28.2 miles"],
+    correct: "26.2 miles",
+    subject: "Sports"
+  },
+  {
+    title: "Which African country was the first ever to qualify for a FIFA World Cup?",
+    answers: ["Egypt", "Morocco", "Cameroon", "Nigeria"],
+    correct: "Egypt",
+    subject: "Sports"
+  },
+  {
+    title: "Which tennis player is widely known as 'The King of Clay'?",
+    answers: ["Rafael Nadal", "Roger Federer", "Novak Djokovic", "Carlos Alcaraz"],
+    correct: "Rafael Nadal",
+    subject: "Sports"
+  },
+  {
+    title: "How many players are on the field for one team in a standard American Football game?",
+    answers: ["11 players", "12 players", "10 players", "9 players"],
+    correct: "11 players",
+    subject: "Sports"
+  },
+  {
+    title: "In baseball, what is it called when a pitcher retires every batter they face without allowing anyone to reach base?",
+    answers: ["A perfect game", "A shutout", "A no-hitter", "A complete game"],
+    correct: "A perfect game",
+    subject: "Sports"
+  },
+  {
+    title: "Which athlete holds the record for the most Olympic gold medals of all time?",
+    answers: ["Michael Phelps", "Usain Bolt", "Simone Biles", "Carl Lewis"],
+    correct: "Michael Phelps",
+    subject: "Sports"
+  },
+  {
+    title: "What is a score of zero called in tennis?",
+    answers: ["Love", "Nil", "Blank", "Zero"],
+    correct: "Love",
+    subject: "Sports"
+  },
+  {
+    title: "In basketball, what is the maximum number of seconds an offensive player can stay in the painted area without the ball?",
+    answers: ["3 seconds", "5 seconds", "8 seconds", "24 seconds"],
+    correct: "3 seconds",
+    subject: "Sports"
+  },
+  {
+    title: "What is the highest possible checkout in a single turn in standard darts?",
+    answers: ["170", "180", "160", "150"],
+    correct: "170",
+    subject: "Sports"
+  },
+  {
+    title: "Which movie won the first-ever Academy Award for Best Picture in 1929?",
+    answers: ["Wings", "Sunrise", "Metropolis", "The Jazz Singer"],
+    correct: "Wings",
+    subject: "Movies/TV"
+  },
+  {
+    title: "In the TV show 'Breaking Bad', what is Walter White's criminal alias?",
+    answers: ["Heisenberg", "Cap'n Cook", "Saul Goodman", "Gus Fring"],
+    correct: "Heisenberg",
+    subject: "Movies/TV"
+  },
+  {
+    title: "What is the highest-grossing film of all time worldwide (unadjusted for inflation)?",
+    answers: ["Avatar", "Titanic", "Avengers: Endgame", "Star Wars: The Force Awakens"],
+    correct: "Avatar",
+    subject: "Movies/TV"
+  },
+  {
+    title: "How many total houses compete in the tournament in 'Game of Thrones'?",
+    answers: ["Nine", "Seven", "Five", "Twelve"],
+    correct: "Nine",
+    subject: "Movies/TV"
+  },
+  {
+    title: "Which actor played the iconic character of Jack Dawson in 'Titanic'?",
+    answers: ["Leonardo DiCaprio", "Brad Pitt", "Matt Damon", "Johnny Depp"],
+    correct: "Leonardo DiCaprio",
+    subject: "Movies/TV"
+  },
+  {
+    title: "In 'The Matrix', what color pill does Neo take to wake up to reality?",
+    answers: ["Red", "Blue", "Green", "Yellow"],
+    correct: "Red",
+    subject: "Movies/TV"
+  },
+  {
+    title: "Which sitcom features the characters Rachel, Monica, Phoebe, Joey, Chandler, and Ross?",
+    answers: ["Friends", "The Big Bang Theory", "How I Met Your Mother", "Seinfeld"],
+    correct: "Friends",
+    subject: "Movies/TV"
+  },
+  {
+    title: "Who directed the sci-fi epic movie 'Interstellar'?",
+    answers: ["Christopher Nolan", "Steven Spielberg", "Denis Villeneuve", "James Cameron"],
+    correct: "Christopher Nolan",
+    subject: "Movies/TV"
+  },
+  {
+    title: "What is the name of the fictional kingdom where Disney's 'Frozen' takes place?",
+    answers: ["Arendelle", "Corona", "DunBroch", "Agrabah"],
+    correct: "Arendelle",
+    subject: "Movies/TV"
+  },
+  {
+    title: "Which streaming service produced the hit series 'Stranger Things'?",
+    answers: ["Netflix", "Hulu", "Amazon Prime Video", "Disney+"],
+    correct: "Netflix",
+    subject: "Movies/TV"
+  },
+  {
+    title: "Who was the first President of the United States?",
+    answers: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "John Adams"],
+    correct: "George Washington",
+    subject: "History"
+  },
+  {
+    title: "In which year did the Titanic sink?",
+    answers: ["1912", "1905", "1920", "1898"],
+    correct: "1912",
+    subject: "History"
+  },
+  {
+    title: "Which ancient civilization built the Machu Picchu complex in Peru?",
+    answers: ["Incas", "Aztecs", "Mayans", "Olmecks"],
+    correct: "Incas",
+    subject: "History"
+  },
+  {
+    title: "Who was the primary author of the United States Declaration of Independence?",
+    answers: ["Thomas Jefferson", "Benjamin Franklin", "Alexander Hamilton", "John Hancock"],
+    correct: "Thomas Jefferson",
+    subject: "History"
+  },
+  {
+    title: "What was the name of the dynamic network of trade routes that connected China to the Mediterranean?",
+    answers: ["The Silk Road", "The Spice Route", "The Royal Road", "The Amber Road"],
+    correct: "The Silk Road",
+    subject: "History"
+  },
+  {
+    title: "Which global conflict lasted from 1939 to 1945?",
+    answers: ["World War II", "World War I", "The Vietnam War", "The Korean War"],
+    correct: "World War II",
+    subject: "History"
+  },
+  {
+    title: "Who was the first woman to win a Nobel Prize?",
+    answers: ["Marie Curie", "Rosalind Franklin", "Mother Teresa", "Jane Goodall"],
+    correct: "Marie Curie",
+    subject: "History"
+  },
+  {
+    title: "Which empire was ruled by Julius Caesar?",
+    answers: ["Roman Empire", "Greek Empire", "Persian Empire", "Ottoman Empire"],
+    correct: "Roman Empire",
+    subject: "History"
+  },
+  {
+    title: "What year did the Berlin Wall fall, signaling the collapse of Iron Curtain boundaries?",
+    answers: ["1989", "1985", "1991", "1993"],
+    correct: "1989",
+    subject: "History"
+  },
+  {
+    title: "Who was the famous queen of ancient Egypt who aligned with Julius Caesar and Mark Antony?",
+    answers: ["Cleopatra", "Nefertiti", "Hatshepsut", "Sobekneferu"],
+    correct: "Cleopatra",
+    subject: "History"
+  }
+];
+
+
+
+
+
+</script>
+</body>
+</html>
