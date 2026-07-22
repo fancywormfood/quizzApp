@@ -32,7 +32,6 @@
         header{
             padding: 10px;
             text-align: center;
-            margin-bottom: 20px;
         }
         .circle-timer{
             z-index: 1;
@@ -57,11 +56,11 @@
             display: flex;
             align-items: center;
             width: 380px;
-            height: 175px;
+            height: 190px;
             padding: 44px 30px;
             border-radius: 10px;
             background-color: white;
-            box-shadow: 1px 1px 10px rgb(201, 201, 201);
+            box-shadow: 0px 20px 50px rgb(201, 201, 201);
         }
         .question-container p{
             margin: 0;
@@ -92,7 +91,7 @@
         .next{
             border: none;
             width: 380px;
-            height: 60px;
+            height: 55px;
             color: white;
             font-weight: 600;
             background-color: #004643;
@@ -134,10 +133,23 @@
             background-color: #004643;
         }
         .incorrect-input:checked{
-            background-color: rgb(136, 0, 0);
+          border: 2px solid #460000b5;
+            background-color: rgb(78, 0, 0);
 
         }
         
+        input[type = "radio"]:disabled{
+         border: none;
+         appearance: none;
+        }
+        .error{
+         border: 3px solid #c83232;
+        }
+        .correct-highlight{
+            background-color: #ABD1C6;
+            color: #004643;
+            box-shadow: 0px 0px 9px #bbbbbb;
+        }
     </style>
 </head>
 <body>
@@ -176,23 +188,24 @@
     let timeLeft = 30;
     let container = document.querySelector(".container");
     const nextBtn = document.querySelector(".next");
+    let checked = false;
     let quizData = [
   {
     title: "Which country is the only team to have played in every single FIFA World Cup tournament?",
-    answers: ["Brazil", "Germany", "Italy", "Argentina"],
+    answers: ["Germany","Brazil","Italy", "Argentina"],
     correct: "Brazil",
     subject: "Sports"
   },
   {
     title: "What is the official length of a standard marathon?",
-    answers: ["26.2 miles", "24.5 miles", "25.0 miles", "28.2 miles"],
+    answers: ["24.5 miles", "25.0 miles", "28.2 miles", "26.2 miles"],
     correct: "26.2 miles",
     subject: "Sports"
   },
 
   {
     title: "Which African country was the first ever to qualify for a FIFA World Cup?",
-    answers: ["Egypt", "Morocco", "Cameroon", "Nigeria"],
+    answers: ["Morocco", "Cameroon", "Egypt", "Nigeria"],
     correct: "Egypt",
     subject: "Sports"
   },
@@ -401,9 +414,18 @@ function renderQuestion(){
         radio.id = answer;           
 
         radio.addEventListener("change", ()=>{
-
+          checked = true;
+          checkErr()
           let currentCard = ""
+          let correctCard = ""
           let cards = document.querySelectorAll(".answer-card");
+
+          cards.forEach(card=>{
+            if
+            (card.id == currentQuestion.correct){
+              correctCard = card;
+            }
+          })
 
           cards.forEach((card)=>{
             if(card.id == radio.id){
@@ -416,19 +438,31 @@ function renderQuestion(){
           }
           else if(radio.checked && radio.id !== currentQuestion.correct){
             radio.classList.add("incorrect-input");
-            currentCard.classList.add("incorrect")
+            currentCard.classList.add("incorrect");
+            correctCard.classList.add("correct-highlight");
+            
           }
-          removeClasses(currentCard, cards)
+          // removeClasses(currentCard, cards)
+          disableOtherChoices(radio);
           })
 
-          function removeClasses(choosenCard, answerCards){
-            answerCards.forEach(cardd=>{
-              if(cardd.id !== choosenCard.id){                   
-                cardd.classList.remove("correct");
-                cardd.classList.remove("incorrect")                   
+          // function removeClasses(choosenCard, answerCards){
+          //   answerCards.forEach(cardd=>{
+          //     if(cardd.id !== choosenCard.id){                   
+          //       cardd.classList.remove("correct");
+          //       cardd.classList.remove("incorrect");               
+          //       }
+          //     })
+          //   } 
+
+          function disableOtherChoices(choosenRadio){
+              let radios = document.querySelectorAll(`input[type = "radio"]`);
+              radios.forEach(rad =>{
+                if(rad.id !== choosenRadio.id){
+                  rad.disabled = true   
                 }
               })
-            } 
+          }
       answerCard.append(radio)        
       answersDiv.append(answerCard); 
 
@@ -507,11 +541,27 @@ function collectAnswer(){
 
 }
 
+function checkErr(){
+  let questionContainer = document.querySelector(".question-container");
+  if(!checked){
+  questionContainer.classList.add("error");
+  }
+  else{
+    questionContainer.classList.remove("error");
+  }
+}
+
 nextBtn.addEventListener("click", ()=>{
     if(currentIndex < filteredQuestions.length){
+      if(checked){
         showIndex()
         renderQuestion();
+      }
+      else{
+        checkErr()
+      }
     }
+    checked = false;
 
 })
 
