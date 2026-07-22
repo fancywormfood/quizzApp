@@ -12,19 +12,27 @@
             box-sizing: border-box;
         }
         body{
+            margin: 0;
+            height: 100vh;
+            background-color: #EFF0F3;
+            font-family: "poppins", Arial, Helvetica, sans-serif;
+            font-weight: 600;
+        }
+        .container{
+            margin-top: -30px;
             display: flex;
             gap: 20px;
             flex-direction: column;
             align-items: center;
             font-family: "poppins", Arial, Helvetica, sans-serif;
             font-weight: 600;
-            height: 100vh;
-            margin: 0;
-            background-color: #EFF0F3;
+            margin-bottom: 25px;
+            
         }
         header{
             padding: 10px;
             text-align: center;
+            margin-bottom: 20px;
         }
         .circle-timer{
             z-index: 1;
@@ -46,7 +54,6 @@
             font-size: 1.4em;
         }
         .question-container{
-            margin-top: -49px;
             display: flex;
             align-items: center;
             width: 380px;
@@ -58,9 +65,10 @@
         }
         .question-container p{
             margin: 0;
-            margin-bottom: 30px;
+            
         }
         .answers{
+            align-items: center;
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -77,8 +85,9 @@
             padding: 10px 30px;
         }
         .nxt-btn{
+            margin-top: 20px;
             padding-bottom: 30px;
-            
+            text-align: center;
         }
         .next{
             border: none;
@@ -128,32 +137,34 @@
             background-color: rgb(136, 0, 0);
 
         }
+        
     </style>
 </head>
 <body>
-    <header>7/10</header>
+    <header class="index-tracker"></header>
+    
     <div class="circle-timer">
         <div class="circle">30</div>
-    </div>
-    <div class="question-container">
-        <p>In what year did the United States host the FIFA World Cup for the first time?</p>
-    </div>
+    </div> 
+
+  <div class="container">
 
     <div class="answers">
-        <div class="answer-card correct">
-            1986
-            <input type="radio" name="answer" id="" class="correct-input">
+        <!-- <div class="answer-card">
+            <p class="answer-title"></p>
         </div>
-        <div class="answer-card incorrect">1994
-            <input type="radio" name="answer" id="" class="incorrect-input">
+        <div class="answer-card">
+            <p class="answer-title"></p>
         </div>
-        <div class="answer-card">2002
-            <input type="radio" name="answer" id="">
+        <div class="answer-card">
+            <p class="answer-title"></p>
         </div>
-        <div class="answer-card">2010
-            <input type="radio" name="answer" id="">
-        </div>
+        <div class="answer-card">
+            <p class="answer-title"></p> -->
+        <!-- </div> -->
     </div>
+
+  </div>
     <div class="nxt-btn">
         <button class="next">Next</button>
     </div>
@@ -163,6 +174,8 @@
     let score = 0;
     let timerInterval = null;
     let timeLeft = 30;
+    let container = document.querySelector(".container");
+    const nextBtn = document.querySelector(".next");
     let quizData = [
   {
     title: "Which country is the only team to have played in every single FIFA World Cup tournament?",
@@ -176,24 +189,28 @@
     correct: "26.2 miles",
     subject: "Sports"
   },
+
   {
     title: "Which African country was the first ever to qualify for a FIFA World Cup?",
     answers: ["Egypt", "Morocco", "Cameroon", "Nigeria"],
     correct: "Egypt",
     subject: "Sports"
   },
+
   {
     title: "Which tennis player is widely known as 'The King of Clay'?",
     answers: ["Rafael Nadal", "Roger Federer", "Novak Djokovic", "Carlos Alcaraz"],
     correct: "Rafael Nadal",
     subject: "Sports"
   },
+
   {
     title: "How many players are on the field for one team in a standard American Football game?",
     answers: ["11 players", "12 players", "10 players", "9 players"],
     correct: "11 players",
     subject: "Sports"
   },
+
   {
     title: "In baseball, what is it called when a pitcher retires every batter they face without allowing anyone to reach base?",
     answers: ["A perfect game", "A shutout", "A no-hitter", "A complete game"],
@@ -347,6 +364,159 @@
 ];
 
 
+
+filteredQuestions = quizData.filter(question=> question.subject == localStorage.getItem("choosenSubject"));
+ 
+function updateIndex(){
+    currentIndex++
+}
+function showIndex(){
+    let indexTracker = document.querySelector(".index-tracker");
+    index = currentIndex+1;
+    indexTracker.textContent = `${index}/${filteredQuestions.length}`;
+}
+
+
+function renderQuestion(){
+      container.innerHTML = "";         
+      //question card       
+      let currentQuestion = filteredQuestions[currentIndex];
+      let questionCard = document.createElement("div");        
+      questionCard.classList.add("question-container")        
+      let questionTitle = document.createElement("p");        
+      questionTitle.textContent = currentQuestion.title;        
+      questionCard.append(questionTitle);         
+      //answers section          
+      let answersDiv = document.createElement("div"); 
+      answersDiv.classList.add("answers");         
+
+        currentQuestion.answers.forEach(answer=>{
+        let answerCard = document.createElement("div");            
+        answerCard.classList.add("answer-card");            
+        answerCard.textContent = answer;         
+        answerCard.id = answer;
+        let radio = document.createElement("input");            
+        radio.type = "radio";            
+        radio.name = "answer" 
+        radio.id = answer;           
+
+        radio.addEventListener("change", ()=>{
+
+          let currentCard = ""
+          let cards = document.querySelectorAll(".answer-card");
+
+          cards.forEach((card)=>{
+            if(card.id == radio.id){
+            currentCard = card;
+          }})
+
+          if(radio.checked && radio.id == currentQuestion.correct){
+            radio.classList.add("correct-input");
+            currentCard.classList.add("correct");
+          }
+          else if(radio.checked && radio.id !== currentQuestion.correct){
+            radio.classList.add("incorrect-input");
+            currentCard.classList.add("incorrect")
+          }
+          removeClasses(currentCard, cards)
+          })
+
+          function removeClasses(choosenCard, answerCards){
+            answerCards.forEach(cardd=>{
+              if(cardd.id !== choosenCard.id){                   
+                cardd.classList.remove("correct");
+                cardd.classList.remove("incorrect")                   
+                }
+              })
+            } 
+      answerCard.append(radio)        
+      answersDiv.append(answerCard); 
+
+          })       
+
+      container.append(questionCard, answersDiv);        
+      updateIndex(); 
+
+    }
+
+
+// function renderQuestion(){
+//     container.innerHTML = "";
+//     let currentQuestion = filteredQuestions[currentIndex];
+//         //question card
+//         let questionCard = document.createElement("div");
+//         questionCard.classList.add("question-container")
+//         let questionTitle = document.createElement("p");
+//         questionTitle.textContent = currentQuestion.title;
+//         questionCard.append(questionTitle);
+
+//         //answers section 
+        
+//         // let cardsDiv = document.querySelector(".answers");
+//         // let cards = document.querySelectorAll(".answer-card");
+//         // let answerTitle = document.querySelectorAll(".answer-title");
+
+//         // for(let i = 0; i < cards.length; i++){
+//         //     cards[i].textContent = currentQuestion.answers[i];
+//         //     cards[i].id = currentQuestion.answers[i];
+
+//         //     let radio = document.createElement("input");
+//         //     radio.type = "radio";
+//         //     radio.id = currentQuestion.answers[i];
+//         //     radio.name = "answer"
+
+//         //     radio.addEventListener("change", ()=>{
+//         //         let cardd = ""
+//         //         cards.forEach(card=>{
+//         //             if(card.id == radio.id){
+//         //                 cardd = card
+//         //             }
+//         //         })
+
+//         //         if(radio.checked && radio.id == currentQuestion.correct){
+//         //             radio.classList.add("correct-input");
+//         //             cardd.classList.add("correct");
+//         //         }
+//         //         else if(radio.checked && radio.id !== currentQuestion.correct){
+//         //             radio.classList.add("incorrect-input");
+//         //             cardd.classList.add("incorrect")
+//         //         }
+//         //         removeClasses(cardd)
+//         //     })
+
+//         //     function removeClasses(card){
+//         //         cards.forEach(cardd=>{
+//         //             if(cardd.id !== card.id){                   
+//         //             cardd.classList.remove("correct");
+//         //             cardd.classList.remove("incorrect")                   
+//         //             }
+//         //         })
+//         //     }
+
+//         //     cards[i].append(radio);
+            
+//         // }
+//         // // cardsDiv.classList.remove("hidden");
+       
+//         container.append(questionCard);
+//         updateIndex();
+
+// }
+
+function collectAnswer(){
+
+}
+
+nextBtn.addEventListener("click", ()=>{
+    if(currentIndex < filteredQuestions.length){
+        showIndex()
+        renderQuestion();
+    }
+
+})
+
+showIndex();
+renderQuestion()
 
 
 
