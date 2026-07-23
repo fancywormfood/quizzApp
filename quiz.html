@@ -379,7 +379,7 @@ function updateIndex(){
 }
 function showIndex(){
     let indexTracker = document.querySelector(".index-tracker");
-    index = currentIndex+1;
+    let index = currentIndex+1;
     indexTracker.textContent = `${index}/${filteredQuestions.length}`;
 }
 
@@ -411,8 +411,8 @@ function renderQuestion(){
         radio.addEventListener("change", ()=>{
           checked = true;
           checkErr()
-          let currentCard = ""
-          let correctCard = ""
+          let currentCard = "";
+          let correctCard = "";
           let cards = document.querySelectorAll(".answer-card");
 
           cards.forEach(card=>{
@@ -464,30 +464,57 @@ function renderQuestion(){
           })       
 
       container.append(questionCard, answersDiv);        
-      updateIndex(); 
       startTimer()
     }
 
 
 function startTimer(){
-  
+
   clearInterval(timerInterval); 
+  timer.classList.remove("time-alert");
 
   timeLeft = 30;
   timer.textContent = timeLeft;
 
   timerInterval = setInterval(() => {
+    if(checked){
+      clearInterval(timerInterval)
+    }
+    else{
     timeLeft--;
     timer.textContent = timeLeft;
-    
     if(timeLeft < 10){
       timer.classList.add("time-alert");
     }
     if (timeLeft === 0) {
       clearInterval(timerInterval);
-      alert("Time's up!");
+      disableQuiz()
     }
-  }, 1000);
+  }
+  }, 700);
+}
+
+function disableQuiz(){
+  let radios = document.querySelectorAll(`input[type = "radio"]`);
+  let cards = document.querySelectorAll(".answer-card");
+  let correctCard = "";
+
+  cards.forEach(card=>{
+    if(card.id == filteredQuestions[currentIndex].correct){
+      correctCard = card;
+      card.classList.add("correct");
+    }
+  })
+  radios.forEach(radio=>{
+    if(radio.id == correctCard.id){
+      radio.checked = true
+      radio.classList.add("correct-input")
+    }
+    else{
+    radio.disabled = true;
+    }
+  })
+  checked = true;
 }
 
 function checkErr(){
@@ -503,6 +530,7 @@ function checkErr(){
 nextBtn.addEventListener("click", ()=>{
     if(currentIndex < filteredQuestions.length){
       if(checked){
+        updateIndex(); 
         showIndex()
         renderQuestion();
       }
@@ -515,7 +543,7 @@ nextBtn.addEventListener("click", ()=>{
 })
 
 showIndex();
-renderQuestion()
+renderQuestion();
 
 
 
