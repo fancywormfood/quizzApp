@@ -52,6 +52,10 @@
             color: #00695C;
             font-size: 1.4em;
         }
+        .time-alert{
+          border: 5px solid rgb(206, 18, 18);
+          color: rgb(206, 18, 18);
+        }
         .question-container{
             display: flex;
             align-items: center;
@@ -162,18 +166,7 @@
   <div class="container">
 
     <div class="answers">
-        <!-- <div class="answer-card">
-            <p class="answer-title"></p>
-        </div>
-        <div class="answer-card">
-            <p class="answer-title"></p>
-        </div>
-        <div class="answer-card">
-            <p class="answer-title"></p>
-        </div>
-        <div class="answer-card">
-            <p class="answer-title"></p> -->
-        <!-- </div> -->
+      
     </div>
 
   </div>
@@ -186,6 +179,7 @@
     let score = 0;
     let timerInterval = null;
     let timeLeft = 30;
+    const timer = document.querySelector(".circle")
     let container = document.querySelector(".container");
     const nextBtn = document.querySelector(".next");
     let checked = false;
@@ -399,6 +393,7 @@ function renderQuestion(){
       let questionTitle = document.createElement("p");        
       questionTitle.textContent = currentQuestion.title;        
       questionCard.append(questionTitle);         
+
       //answers section          
       let answersDiv = document.createElement("div"); 
       answersDiv.classList.add("answers");         
@@ -470,75 +465,29 @@ function renderQuestion(){
 
       container.append(questionCard, answersDiv);        
       updateIndex(); 
-
+      startTimer()
     }
 
 
-// function renderQuestion(){
-//     container.innerHTML = "";
-//     let currentQuestion = filteredQuestions[currentIndex];
-//         //question card
-//         let questionCard = document.createElement("div");
-//         questionCard.classList.add("question-container")
-//         let questionTitle = document.createElement("p");
-//         questionTitle.textContent = currentQuestion.title;
-//         questionCard.append(questionTitle);
+function startTimer(){
+  
+  clearInterval(timerInterval); 
 
-//         //answers section 
-        
-//         // let cardsDiv = document.querySelector(".answers");
-//         // let cards = document.querySelectorAll(".answer-card");
-//         // let answerTitle = document.querySelectorAll(".answer-title");
+  timeLeft = 30;
+  timer.textContent = timeLeft;
 
-//         // for(let i = 0; i < cards.length; i++){
-//         //     cards[i].textContent = currentQuestion.answers[i];
-//         //     cards[i].id = currentQuestion.answers[i];
-
-//         //     let radio = document.createElement("input");
-//         //     radio.type = "radio";
-//         //     radio.id = currentQuestion.answers[i];
-//         //     radio.name = "answer"
-
-//         //     radio.addEventListener("change", ()=>{
-//         //         let cardd = ""
-//         //         cards.forEach(card=>{
-//         //             if(card.id == radio.id){
-//         //                 cardd = card
-//         //             }
-//         //         })
-
-//         //         if(radio.checked && radio.id == currentQuestion.correct){
-//         //             radio.classList.add("correct-input");
-//         //             cardd.classList.add("correct");
-//         //         }
-//         //         else if(radio.checked && radio.id !== currentQuestion.correct){
-//         //             radio.classList.add("incorrect-input");
-//         //             cardd.classList.add("incorrect")
-//         //         }
-//         //         removeClasses(cardd)
-//         //     })
-
-//         //     function removeClasses(card){
-//         //         cards.forEach(cardd=>{
-//         //             if(cardd.id !== card.id){                   
-//         //             cardd.classList.remove("correct");
-//         //             cardd.classList.remove("incorrect")                   
-//         //             }
-//         //         })
-//         //     }
-
-//         //     cards[i].append(radio);
-            
-//         // }
-//         // // cardsDiv.classList.remove("hidden");
-       
-//         container.append(questionCard);
-//         updateIndex();
-
-// }
-
-function collectAnswer(){
-
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timer.textContent = timeLeft;
+    
+    if(timeLeft < 10){
+      timer.classList.add("time-alert");
+    }
+    if (timeLeft === 0) {
+      clearInterval(timerInterval);
+      alert("Time's up!");
+    }
+  }, 1000);
 }
 
 function checkErr(){
