@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="data.js"></script>
     <style>
         body{
         height: 100vh;
@@ -109,6 +110,7 @@
     <script>
         let startBtn = document.querySelector(".start-btn");
         let userNameInput = document.querySelector("input");
+        loadData()
 
         startBtn.addEventListener("click", collectUserName);
 
@@ -117,6 +119,8 @@
             let errorMsgDiv = document.querySelector(".error-msg");
             let userName = userNameInput.value;
             if(userName !== ""){
+            usersData.push({name: userName})
+            saveData();
             errorMsg.style.display = "none"
             localStorage.setItem("userName", userName);
             userNameInput.value = "";
@@ -127,6 +131,7 @@
                 errorMsgDiv.prepend(errorMsg);
             }
         }
+
     </script>
 </body>
 </html>
