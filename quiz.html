@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="data.js"></script>
     <style>
         *{
             box-sizing: border-box;
@@ -32,6 +33,27 @@
         header{
             padding: 10px;
             text-align: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+        }
+        .index-tracker{
+          margin: 0;
+          grid-column: 2/3;
+        }
+        .score-tracker{
+          margin-right: 35px;
+          display: flex;
+          grid-column: 3 / 4;
+          border-radius: 17px;
+          background-color: #ABD1C6;
+          color: #004643;
+          border: 2px solid green;
+          width: 115px;
+          padding: 6px 4px;
+          justify-self: end;
+          justify-content: center;
+          align-self: center;
         }
         .circle-timer{
             z-index: 1;
@@ -157,7 +179,11 @@
     </style>
 </head>
 <body>
-    <header class="index-tracker"></header>
+    <header>
+      <p class="index-tracker"></p>
+      <div class="score-tracker">
+        score: 0/10</div>
+    </header>
     
     <div class="circle-timer">
         <div class="circle">30</div>
@@ -174,11 +200,16 @@
         <button class="next">Next</button>
     </div>
 <script>
+  loadData();
     let filteredQuestions = [];
     let currentIndex = 0;
     let score = 0;
     let timerInterval = null;
     let timeLeft = 30;
+    let userName = localStorage.getItem("userName")
+    let currentPLayer = usersData.find(player => player.name === userName);
+    currentPLayer.score = score;
+    saveData();
     const timer = document.querySelector(".circle")
     let container = document.querySelector(".container");
     const nextBtn = document.querySelector(".next");
@@ -220,25 +251,25 @@
 
   {
     title: "In baseball, what is it called when a pitcher retires every batter they face without allowing anyone to reach base?",
-    answers: ["A perfect game", "A shutout", "A no-hitter", "A complete game"],
+    answers: ["A shutout", "A no-hitter", "A perfect game", "A complete game"],
     correct: "A perfect game",
     subject: "Sports"
   },
   {
     title: "Which athlete holds the record for the most Olympic gold medals of all time?",
-    answers: ["Michael Phelps", "Usain Bolt", "Simone Biles", "Carl Lewis"],
+    answers: ["Usain Bolt", "Simone Biles", "Michael Phelps", "Carl Lewis"],
     correct: "Michael Phelps",
     subject: "Sports"
   },
   {
     title: "What is a score of zero called in tennis?",
-    answers: ["Love", "Nil", "Blank", "Zero"],
+    answers: ["Nil", "Blank", "Zero", "Love"],
     correct: "Love",
     subject: "Sports"
   },
   {
     title: "In basketball, what is the maximum number of seconds an offensive player can stay in the painted area without the ball?",
-    answers: ["3 seconds", "5 seconds", "8 seconds", "24 seconds"],
+    answers: ["5 seconds", "3 seconds", "8 seconds", "24 seconds"],
     correct: "3 seconds",
     subject: "Sports"
   },
@@ -250,13 +281,13 @@
   },
   {
     title: "Which movie won the first-ever Academy Award for Best Picture in 1929?",
-    answers: ["Wings", "Sunrise", "Metropolis", "The Jazz Singer"],
+    answers: ["Sunrise", "Wings", "Metropolis", "The Jazz Singer"],
     correct: "Wings",
     subject: "Movies/TV"
   },
   {
     title: "In the TV show 'Breaking Bad', what is Walter White's criminal alias?",
-    answers: ["Heisenberg", "Cap'n Cook", "Saul Goodman", "Gus Fring"],
+    answers: ["Cap'n Cook", "Saul Goodman", "Heisenberg", "Gus Fring"],
     correct: "Heisenberg",
     subject: "Movies/TV"
   },
@@ -274,7 +305,7 @@
   },
   {
     title: "Which actor played the iconic character of Jack Dawson in 'Titanic'?",
-    answers: ["Leonardo DiCaprio", "Brad Pitt", "Matt Damon", "Johnny Depp"],
+    answers: ["Brad Pitt", "Leonardo DiCaprio", "Matt Damon", "Johnny Depp"],
     correct: "Leonardo DiCaprio",
     subject: "Movies/TV"
   },
@@ -292,7 +323,7 @@
   },
   {
     title: "Who directed the sci-fi epic movie 'Interstellar'?",
-    answers: ["Christopher Nolan", "Steven Spielberg", "Denis Villeneuve", "James Cameron"],
+    answers: [ "Steven Spielberg", "Christopher Nolan", "Denis Villeneuve", "James Cameron"],
     correct: "Christopher Nolan",
     subject: "Movies/TV"
   },
@@ -304,19 +335,19 @@
   },
   {
     title: "Which streaming service produced the hit series 'Stranger Things'?",
-    answers: ["Netflix", "Hulu", "Amazon Prime Video", "Disney+"],
+    answers: ["Hulu", "Netflix", "Amazon Prime Video", "Disney+"],
     correct: "Netflix",
     subject: "Movies/TV"
   },
   {
     title: "Who was the first President of the United States?",
-    answers: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "John Adams"],
+    answers: ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"],
     correct: "George Washington",
     subject: "History"
   },
   {
     title: "In which year did the Titanic sink?",
-    answers: ["1912", "1905", "1920", "1898"],
+    answers: ["1905", "1920", "1898", "1912"],
     correct: "1912",
     subject: "History"
   },
@@ -334,37 +365,37 @@
   },
   {
     title: "What was the name of the dynamic network of trade routes that connected China to the Mediterranean?",
-    answers: ["The Silk Road", "The Spice Route", "The Royal Road", "The Amber Road"],
+    answers: ["The Spice Route", "The Royal Road", "The Amber Road", "The Silk Road"],
     correct: "The Silk Road",
     subject: "History"
   },
   {
     title: "Which global conflict lasted from 1939 to 1945?",
-    answers: ["World War II", "World War I", "The Vietnam War", "The Korean War"],
+    answers: ["World War I", "The Vietnam War", "The Korean War", "World War II",],
     correct: "World War II",
     subject: "History"
   },
   {
     title: "Who was the first woman to win a Nobel Prize?",
-    answers: ["Marie Curie", "Rosalind Franklin", "Mother Teresa", "Jane Goodall"],
+    answers: ["Rosalind Franklin", "Marie Curie", "Mother Teresa", "Jane Goodall"],
     correct: "Marie Curie",
     subject: "History"
   },
   {
     title: "Which empire was ruled by Julius Caesar?",
-    answers: ["Roman Empire", "Greek Empire", "Persian Empire", "Ottoman Empire"],
+    answers: ["Greek Empire", "Persian Empire", "Ottoman Empire", "Roman Empire"],
     correct: "Roman Empire",
     subject: "History"
   },
   {
     title: "What year did the Berlin Wall fall, signaling the collapse of Iron Curtain boundaries?",
-    answers: ["1989", "1985", "1991", "1993"],
+    answers: ["1985", "1991" ,"1989", "1993"],
     correct: "1989",
     subject: "History"
   },
   {
     title: "Who was the famous queen of ancient Egypt who aligned with Julius Caesar and Mark Antony?",
-    answers: ["Cleopatra", "Nefertiti", "Hatshepsut", "Sobekneferu"],
+    answers: ["Nefertiti", "Cleopatra", "Hatshepsut", "Sobekneferu"],
     correct: "Cleopatra",
     subject: "History"
   }
@@ -376,6 +407,9 @@ filteredQuestions = quizData.filter(question=> question.subject == localStorage.
  
 function updateIndex(){
     currentIndex++
+    if (currentIndex == 9){
+      nextBtn.textContent = "View Result"
+    }
 }
 function showIndex(){
     let indexTracker = document.querySelector(".index-tracker");
@@ -430,6 +464,8 @@ function renderQuestion(){
           if(radio.checked && radio.id == currentQuestion.correct){
             radio.classList.add("correct-input");
             currentCard.classList.add("correct");
+            score++;
+            updateScore();
           }
           else if(radio.checked && radio.id !== currentQuestion.correct){
             radio.classList.add("incorrect-input");
@@ -437,18 +473,9 @@ function renderQuestion(){
             correctCard.classList.add("correct-highlight");
             
           }
-          // removeClasses(currentCard, cards)
+
           disableOtherChoices(radio);
           })
-
-          // function removeClasses(choosenCard, answerCards){
-          //   answerCards.forEach(cardd=>{
-          //     if(cardd.id !== choosenCard.id){                   
-          //       cardd.classList.remove("correct");
-          //       cardd.classList.remove("incorrect");               
-          //       }
-          //     })
-          //   } 
 
           function disableOtherChoices(choosenRadio){
               let radios = document.querySelectorAll(`input[type = "radio"]`);
@@ -458,6 +485,7 @@ function renderQuestion(){
                 }
               })
           }
+          
       answerCard.append(radio)        
       answersDiv.append(answerCard); 
 
@@ -467,6 +495,14 @@ function renderQuestion(){
       startTimer()
     }
 
+function updateScore(){
+  const scoreTracker = document.querySelector(".score-tracker");
+  scoreTracker.textContent = `score: ${score}/${filteredQuestions.length}`;
+  currentPLayer.score = score;
+  localStorage.setItem("score", JSON.stringify(score));
+  saveData()
+  
+}
 
 function startTimer(){
 
@@ -528,9 +564,9 @@ function checkErr(){
 }
 
 nextBtn.addEventListener("click", ()=>{
+  updateIndex(); 
     if(currentIndex < filteredQuestions.length){
       if(checked){
-        updateIndex(); 
         showIndex()
         renderQuestion();
       }
@@ -538,6 +574,7 @@ nextBtn.addEventListener("click", ()=>{
         checkErr()
       }
     }
+    
     checked = false;
 
 })
