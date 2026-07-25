@@ -254,7 +254,17 @@
             }
         }
 
+        function renderBoard(){
+            let playerName = document.querySelectorAll(".card .board-user-name");
+            let playerScore = document.querySelectorAll(".card .user-score");
 
+            if(playersData.length !== 0){
+            for(let i = 0; i < boardPlayers.length; i++){
+                playerName[i].textContent = boardPlayers[i].name;
+                playerScore[i].textContent = `${boardPlayers[i].score}/10`;
+            }
+        }
+        }
 
 
     </script>
