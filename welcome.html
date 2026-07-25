@@ -145,6 +145,9 @@
             justify-content: center;
             color: #cc2414;
         }        
+        .view{
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -178,6 +181,8 @@
         let startBtn = document.querySelector(".go");
         let cards = document.querySelector(".cards")
         let choosenSubject = "";
+        let leaderboard = document.querySelector(".view");
+
         nameP.append(userName + "!");
 
         let subjectList = [{title: "Movies/TV", selected: true}, {title: "Sports", selected: false}, {title: "History", selected: false}]
@@ -195,7 +200,9 @@
                 radio.addEventListener("change", ()=>{
                     if(radio.checked){
                         choosenSubject = radio.id;
-                    } 
+                        saveChoosenSubject();
+                        leaderboard.style.display = "block"; 
+                    }
                 })
                 
                 let subjectTitle = document.createElement("p");
@@ -208,6 +215,12 @@
             saveSubjects()
         }
 
+        function clearRadios(){
+            let radios = document.querySelectorAll(`input[type = "radio"]`)
+            radios.forEach(radio =>{
+                radio.checked = false;
+            })
+        }
 
         function saveChoosenSubject(){
             localStorage.setItem("choosenSubject", choosenSubject)
@@ -228,6 +241,7 @@
             let radios = document.querySelectorAll("input");        
             if(choosenSubject){
                 currentPLayer.quizSubject = choosenSubject;
+                currentPLayer.score = 0;
                 saveData()
                 errorMsg.style.display = "none"
                 saveChoosenSubject();
@@ -242,6 +256,7 @@
             }
         })
         viewBoardBtn.addEventListener("click", ()=>{
+            clearRadios()
             window.location.href = "leaderboard.html"
         })
        loadSubjects()
