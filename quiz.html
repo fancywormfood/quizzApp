@@ -176,6 +176,9 @@
             color: #004643;
             box-shadow: 0px 0px 9px #bbbbbb;
         }
+        .submit{
+          display: none;
+        }
     </style>
 </head>
 <body>
@@ -198,7 +201,9 @@
   </div>
     <div class="nxt-btn">
         <button class="next">Next</button>
+        <button class="submit">View Result</button>
     </div>
+    
 <script>
   loadData();
     let filteredQuestions = [];
@@ -208,11 +213,12 @@
     let timeLeft = 30;
     let userName = localStorage.getItem("userName")
     let currentPLayer = usersData.find(player => player.name === userName);
-    currentPLayer.score = score;
-    saveData();
+    // currentPLayer.score = score;
+    // saveData();
     const timer = document.querySelector(".circle")
     let container = document.querySelector(".container");
     const nextBtn = document.querySelector(".next");
+    let submitBtn = document.querySelector(".submit");
     let checked = false;
     let quizData = [
   {
@@ -407,10 +413,22 @@ filteredQuestions = quizData.filter(question=> question.subject == localStorage.
  
 function updateIndex(){
     currentIndex++
-    if (currentIndex == 9){
-      nextBtn.textContent = "View Result"
+    if(currentIndex == 9){
+     submitBtn.classList.add("next");
+     submitBtn.style.display = "inline"
+     nextBtn.style.display = "none";
+
     }
 }
+
+submitBtn.addEventListener("click", ()=>{
+  if(checked){
+    checked = false;
+    window.location.href = "leaderboard.html"
+    clearRadios();
+  }
+})
+
 function showIndex(){
     let indexTracker = document.querySelector(".index-tracker");
     let index = currentIndex+1;
@@ -500,12 +518,11 @@ function updateScore(){
   scoreTracker.textContent = `score: ${score}/${filteredQuestions.length}`;
   currentPLayer.score = score;
   localStorage.setItem("score", JSON.stringify(score));
-  saveData()
+  saveData();
   
 }
 
 function startTimer(){
-
   clearInterval(timerInterval); 
   timer.classList.remove("time-alert");
 
@@ -563,20 +580,25 @@ function checkErr(){
     questionContainer.classList.remove("error");
   }
 }
+function clearRadios(){
+            let radios = document.querySelectorAll(`input[type = "radio"]`)
+            radios.forEach(radio =>{
+                radio.checked = false;
+            })
+        }
 
 nextBtn.addEventListener("click", ()=>{
-  updateIndex(); 
     if(currentIndex < filteredQuestions.length){
       if(checked){
+        updateIndex(); 
         showIndex()
         renderQuestion();
       }
       else{
         checkErr()
       }
+      checked = false;
     }
-    
-    checked = false;
 
 })
 
