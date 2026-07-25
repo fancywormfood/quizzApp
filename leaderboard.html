@@ -221,6 +221,38 @@
         const rankedPlayers =topPlayers.slice(0, 3);
         const boardPlayers = topPlayers.slice(3);
 
+        function renderTopThree(){
+            if(rankedPlayers.length !== 0){
+                let firstRankName = document.querySelector(".middle .user-name");
+                let firstRankScore = document.querySelector(".middle .score");
+                let secondRankName = document.querySelector(".left .user-name");
+                let secondRankScore = document.querySelector(".left .score");
+                let thirdRankName = document.querySelector(".right .user-name");
+                let thirdRankScore = document.querySelector(".right .score");
+
+                if(rankedPlayers.length == 1){                 
+                    firstRankName.textContent = rankedPlayers[0].name;
+                    firstRankScore.textContent = `${rankedPlayers[0].score}/10`;
+                }
+                else if(rankedPlayers.length == 2){
+                    firstRankName.textContent = rankedPlayers[0].name;
+                    firstRankScore.textContent = `${rankedPlayers[0].score}/10`;
+
+                    secondRankName.textContent = rankedPlayers[1].name;
+                    secondRankScore.textContent = `${rankedPlayers[1].score}/10`;                    
+                }
+                else if(rankedPlayers.length == 3){
+                    firstRankName.textContent = rankedPlayers[0].name;
+                    firstRankScore.textContent = `${rankedPlayers[0].score}/10`;
+
+                    secondRankName.textContent = rankedPlayers[1].name;
+                    secondRankScore.textContent = `${rankedPlayers[1].score}/10`; 
+                    
+                    thirdRankName.textContent = rankedPlayers[2].name;
+                    thirdRankScore.textContent = `${rankedPlayers[2].score}/10`;                     
+                }
+            }
+        }
 
 
 
