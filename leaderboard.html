@@ -209,16 +209,13 @@
     <script>
         loadData();
         let playersData = JSON.parse(localStorage.getItem("usersData"));
-        let scores = [];
         let filteredPlayers = []
         let choosenSubject = localStorage.getItem("choosenSubject");
 
         filteredPlayers = playersData.filter(player=>
             player.quizSubject === choosenSubject)
 
-        filteredPlayers.forEach(player => {
-            scores.push(player.score);
-        });
+
 
 
 
