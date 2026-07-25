@@ -119,7 +119,7 @@
             let errorMsgDiv = document.querySelector(".error-msg");
             let userName = userNameInput.value;
             if(userName !== ""){
-            usersData.push({name: userName})
+            usersData.push({name: userName, score: 0})
             saveData();
             errorMsg.style.display = "none"
             localStorage.setItem("userName", userName);
