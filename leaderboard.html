@@ -213,7 +213,13 @@
         let choosenSubject = localStorage.getItem("choosenSubject");
 
         filteredPlayers = playersData.filter(player=>
-            player.quizSubject === choosenSubject)
+            player.quizSubject === choosenSubject
+        )
+        
+        const sortedPlayers = filteredPlayers.sort((a, b) => b.score - a.score).slice(0,7);
+        const topPlayers = sortedPlayers.filter(player=> player.score > 1);
+        const rankedPlayers =topPlayers.slice(0, 3);
+        const boardPlayers = topPlayers.slice(3);
 
 
 
