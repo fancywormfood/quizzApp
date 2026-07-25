@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="data.js"></script>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            font-family: "poppins", Arial, Helvetica, sans-serif;
+            margin-top: -10px;
+            margin: 0;
+            height: 100vh;
+        }
+        .leader-board{
+            background-color: #004643b5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 90px;
+            padding: 10px 0;
+            height: 35%;
+        }
+        .board{
+            padding: 1px;
+            /* margin-top: 10px; */
+            height: 65%;
+            background-color: #EFF0F3;
+        }
+        .profile{
+            color: white;
+            font-size: .8em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 600;
+        }
+        .avatar{
+            border: 5px solid #FDD835;
+            overflow: hidden;
+            max-width: 100%;
+            background: pink;
+            height: 120px;
+            width: 120px;
+            border-radius: 50%;
+        }
+
+        .second, .third{
+            border-color: rgb(5, 100, 5);
+        }
+        img{
+            overflow: hidden;
+            max-width: 100%;
+            /* object-fit: fill; */
+            /* display: block; */
+            height: auto;
+            /* width: 100%; */
+        }
+        .user-name{
+            text-align: center;
+            margin: 0;
+        }
+        .middle{
+            align-self: start;
+        }
+        .left, .right{
+            align-self: end;
+            margin-bottom: 10px;
+        }
+        .rank{
+            margin-top: -12px;
+            /* margin-bottom: 17px; */
+            text-align: center;
+            padding: 1px 0;
+            font-weight: 600;
+            display: block;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background-color: #055308;
+        }
+        .rank-first{
+            background-color: #FDD835;
+        }
+        .score{
+            margin: 0;
+            font-size: .7em;
+        }
+        .cards-container{
+            /* height: 70%; */
+            padding: 1px;
+            margin-top: 38px;
+            /* background-color: gray; */
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            justify-content: center;
+            align-items: center;
+        }
+        .card{
+            /* margin-top: 18px; */
+            padding: 5px 17px;
+            border-radius: 20px;
+            background-color: #ffffff;
+            width: 671px;
+            display: grid;
+            grid-template-columns: 20px 40px 1fr 40px;
+            column-gap: 10px;
+            align-items: center;
+            font-weight: 600;
+            font-size: .9em;
+            box-shadow: 1px 1px 10px rgb(226, 226, 226);
+        }
+        .user-avatar{
+            overflow: hidden;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+        .user-avatar img{
+            max-width: 100%;
+            height: auto;
+        }
+        .user-avatar, .user-score, .user-rank{
+            justify-self: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="leader-board">
+        <div class="profile left">
+            <div class="avatar second">
+                <img src="imgs/207153339-cute-cat-face-kawaii-character-icon-vector-illustration-designicon.jpg" alt="">
+            </div>
+            <span class="rank">2</span>
+            <p class="user-name">John Deh</p>
+            <p class="score">9/10</p>
+        </div>
+        <div class="profile middle">
+            <div class="avatar first">
+                <img src="imgs/cute-cat-illustration-cat-kawaii-chibi-drawing-style-cat-cartoon-vector.jpg" alt="">
+            </div>
+            <span class="rank rank-first">1</span>
+            <p class="user-name">David James</p>
+            <p class="score">9/10</p>
+        </div>
+        <div class="profile right">
+            <div class="avatar third">
+                <img src="imgs/images.jpeg" alt="">
+            </div>
+            <span class="rank">3</span>
+            <p class="user-name">Michael Johnes</p>
+            <p class="score">4/10</p>
+        </div>
+    </div>
+
+    <div class="board">
+        <div class="cards-container">
+
+            <div class="card">
+                <p class="user-rank">4</p>
+
+                <div class="user-avatar">
+                    <img src="imgs/cute-cat-illustration-cat-kawaii-chibi-drawing-style-cat-cartoon-vector.jpg" alt="">
+                </div>
+                <p class="board-user-name">Smith Carol</p>
+
+                <div class="user-score">6/10</div>
+            </div>
+
+            <div class="card">
+                <p class="user-rank">5</p>
+
+                <div class="user-avatar">
+                    <img src="imgs/207153339-cute-cat-face-kawaii-character-icon-vector-illustration-designicon.jpg" alt="">
+                </div>
+                <p class="board-user-name">Smith Carol</p>
+
+                <div class="user-score">6/10</div>
+            </div>
+            <div class="card">
+                <p class="user-rank">6</p>
+
+                <div class="user-avatar">
+                    <img src="imgs/207153339-cute-cat-face-kawaii-character-icon-vector-illustration-designicon.jpg" alt="">
+                </div>
+                <p class="board-user-name">Smith Carol</p>
+
+                <div class="user-score">6/10</div>
+            </div> 
+            <div class="card">
+                <p class="user-rank">7</p>
+
+                <div class="user-avatar">
+                    <img src="imgs/207153339-cute-cat-face-kawaii-character-icon-vector-illustration-designicon.jpg" alt="">
+                </div>
+                <p class="board-user-name">Smith Carol</p>
+
+                <div class="user-score">6/10</div>
+            </div>                                
+        </div>
+    </div>
+    <script>
+        loadData();
+        let playersData = JSON.parse(localStorage.getItem("usersData"));
+        let scores = [];
+        let filteredPlayers = []
+        let choosenSubject = localStorage.getItem("choosenSubject");
+
+        filteredPlayers = playersData.filter(player=>
+            player.quizSubject === choosenSubject)
+
+        filteredPlayers.forEach(player => {
+            scores.push(player.score);
+        });
+
+
+
+    </script>
+</body>
+</html>
