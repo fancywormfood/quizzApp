@@ -173,8 +173,18 @@
     </div>
     <script>
         loadData()
-
-        let userName = localStorage.getItem("userName");
+    let userName = localStorage.getItem("userName");
+  if(!userName){
+   document.body.innerHTML = "";
+   let errorMsg = document.createElement("h1");
+   errorMsg.textContent = "ERROR";
+   errorMsg.style.color = "red"
+      let link = document.createElement("a");
+   link.textContent = "Take Quiz";
+   link.href = "index.html";
+   document.body.append(errorMsg, link)  
+  }
+  else{
         let nameP = document.querySelector(".greeting-name");
         let currentPLayer = usersData.find(player => player.name === userName);
         let viewBoardBtn = document.querySelector(".view");
@@ -261,7 +271,7 @@
         })
        loadSubjects()
         renderList();
-        
+    }     
     </script>
 </body>
 </html>
