@@ -19,10 +19,11 @@
         }
         .leader-board{
             background-color: #004643b5;
-            display: flex;
+            display: grid;
+            grid-template-areas: "left middle right";
+            grid-template-columns: 1fr 1fr 1fr;
             justify-content: center;
             align-items: center;
-            gap: 90px;
             padding: 10px 0;
             height: 35%;
         }
@@ -66,7 +67,16 @@
             margin: 0;
         }
         .middle{
+            grid-area: middle;
             align-self: start;
+        }
+        .left{
+            grid-area: left;
+            justify-self: right;
+        }
+        .right{
+            grid-area: right;
+            justify-self: left;
         }
         .left, .right{
             align-self: end;
@@ -92,10 +102,8 @@
             font-size: .7em;
         }
         .cards-container{
-            /* height: 70%; */
             padding: 1px;
             margin-top: 38px;
-            /* background-color: gray; */
             border-radius: 20px;
             display: flex;
             flex-direction: column;
@@ -104,7 +112,6 @@
             align-items: center;
         }
         .card{
-            /* margin-top: 18px; */
             padding: 5px 17px;
             border-radius: 20px;
             background-color: #ffffff;
@@ -130,33 +137,36 @@
         .user-avatar, .user-score, .user-rank{
             justify-self: center;
         }
+        .hidden{
+            display: none;
+        }
     </style>
 </head>
 <body>
     <div class="leader-board">
-        <div class="profile left">
+        <div class="profile left hidden">
             <div class="avatar second">
                 <img src="imgs/207153339-cute-cat-face-kawaii-character-icon-vector-illustration-designicon.jpg" alt="">
             </div>
             <span class="rank">2</span>
-            <p class="user-name">John Deh</p>
-            <p class="score">9/10</p>
+            <p class="user-name"></p>
+            <p class="score"></p>
         </div>
-        <div class="profile middle">
+        <div class="profile middle hidden">
             <div class="avatar first">
                 <img src="imgs/cute-cat-illustration-cat-kawaii-chibi-drawing-style-cat-cartoon-vector.jpg" alt="">
             </div>
             <span class="rank rank-first">1</span>
-            <p class="user-name">David James</p>
-            <p class="score">9/10</p>
+            <p class="user-name"></p>
+            <p class="score"></p>
         </div>
-        <div class="profile right">
+        <div class="profile right hidden">
             <div class="avatar third">
                 <img src="imgs/images.jpeg" alt="">
             </div>
             <span class="rank">3</span>
-            <p class="user-name">Michael Johnes</p>
-            <p class="score">4/10</p>
+            <p class="user-name"></p>
+            <p class="score"></p>
         </div>
     </div>
 
@@ -208,38 +218,72 @@
     </div>
     <script>
         loadData();
-        let playersData = JSON.parse(localStorage.getItem("usersData"));
-        let filteredPlayers = []
+        let userName = localStorage.getItem("userName");
         let choosenSubject = localStorage.getItem("choosenSubject");
+        if(!userName && !choosenSubject){
+            document.body.innerHTML = "";
+            let errorMsg = document.createElement("h1");
+            errorMsg.textContent = "ERROR";
+            errorMsg.style.color = "red"
+            let link = document.createElement("a");
+            link.textContent = "Take Quiz";
+            link.href = "index.html";
+            document.body.append(errorMsg, link); 
+        }
+
+        else{
+    
+        let playersData = JSON.parse(localStorage.getItem("usersData"));
+        let filteredPlayers = [];
+
+        
 
         filteredPlayers = playersData.filter(player=>
             player.quizSubject === choosenSubject
         )
-        
+
         const sortedPlayers = filteredPlayers.sort((a, b) => b.score - a.score).slice(0,7);
-        const topPlayers = sortedPlayers.filter(player=> player.score > 1);
+        const topPlayers = sortedPlayers.filter(player=> player.score >= 1);
         const rankedPlayers =topPlayers.slice(0, 3);
         const boardPlayers = topPlayers.slice(3);
 
+        if(!topPlayers.length){
+            document.body.innerHTML = ""
+            let userMessage = document.createElement("h1");
+            userMessage.textContent = "No Users. Please Start by taking the test"
+            document.body.append(userMessage);
+        }
+        else{
+
         function renderTopThree(){
             if(rankedPlayers.length !== 0){
+                let firstProfile = document.querySelector(".left")
                 let firstRankName = document.querySelector(".middle .user-name");
                 let firstRankScore = document.querySelector(".middle .score");
+                let secondProfile = document.querySelector(".middle")
                 let secondRankName = document.querySelector(".left .user-name");
                 let secondRankScore = document.querySelector(".left .score");
+                let thirdProfile = document.querySelector(".right")
                 let thirdRankName = document.querySelector(".right .user-name");
                 let thirdRankScore = document.querySelector(".right .score");
 
                 if(rankedPlayers.length == 1){                 
                     firstRankName.textContent = rankedPlayers[0].name;
                     firstRankScore.textContent = `${rankedPlayers[0].score}/10`;
+                    secondProfile.style.display = "flex";
+                    firstProfile.style.display = "hidden";
+                    thirdProfile.style.display = "hidden";
                 }
                 else if(rankedPlayers.length == 2){
                     firstRankName.textContent = rankedPlayers[0].name;
                     firstRankScore.textContent = `${rankedPlayers[0].score}/10`;
-
+                   
                     secondRankName.textContent = rankedPlayers[1].name;
-                    secondRankScore.textContent = `${rankedPlayers[1].score}/10`;                    
+                    secondRankScore.textContent = `${rankedPlayers[1].score}/10`;  
+                    
+                    firstProfile.style.display = "flex";
+                    secondProfile.style.display = "flex";
+                    thirdProfile.style.display = "hidden";
                 }
                 else if(rankedPlayers.length == 3){
                     firstRankName.textContent = rankedPlayers[0].name;
@@ -249,7 +293,11 @@
                     secondRankScore.textContent = `${rankedPlayers[1].score}/10`; 
                     
                     thirdRankName.textContent = rankedPlayers[2].name;
-                    thirdRankScore.textContent = `${rankedPlayers[2].score}/10`;                     
+                    thirdRankScore.textContent = `${rankedPlayers[2].score}/10`;        
+                    
+                    firstProfile.style.display = "flex";
+                    secondProfile.style.display = "flex";
+                    thirdProfile.style.display = "flex";                   
                 }
             }
         }
@@ -268,8 +316,8 @@
 
         renderTopThree()
         renderBoard();
-
-
+    }
+    }
 
     </script>
 </body>
