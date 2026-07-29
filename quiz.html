@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="data.js"></script>
     <style>
         *{
@@ -137,16 +138,7 @@
         input:checked{
             background-color: #004643b5;
         }
-        input:checked::before{
-                rotate: 45deg;
-    content: "";
-    width: 4px;
-    height: 7px;
-    border: solid white;
-    border-width: 0px 3px 3px 0px;
-    margin-left: 5px;
-    margin-top: 3px;
-        }
+
         .correct{
             background-color: #ABD1C6;
             color: #004643;
@@ -155,15 +147,7 @@
             background-color: rgb(201, 165, 165);
             color: rgb(78, 0, 0);
         }
-        .correct-input:checked{
-            background-color: #004643;
-        }
-        .incorrect-input:checked{
-          border: 2px solid #460000b5;
-            background-color: rgb(78, 0, 0);
 
-        }
-        
         input[type = "radio"]:disabled{
          border: none;
          appearance: none;
@@ -179,6 +163,36 @@
         .submit{
           display: none;
         }
+        .correct-input:checked{
+          background-color: #004643;
+        }
+        .incorrect-input:checked{
+          background-color: rgb(78, 0, 0);
+          border: rgb(78, 0, 0);
+        }
+    .correct-input:checked::before{
+    font-family: "Font Awesome 6 Free";
+    font-weight: 1000;
+    content: "\f00c"; 
+    color: white;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    margin-left: 2px;
+}
+.incorrect-input:checked::before{
+    font-family: "Font Awesome 6 Free";
+    font-weight: 1000;
+    content: "\f00d";
+    color: white;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+}
     </style>
 </head>
 <body>
@@ -458,7 +472,7 @@ function renderQuestion(){
         let radio = document.createElement("input");            
         radio.type = "radio";            
         radio.name = "answer" 
-        radio.id = answer;           
+        radio.classList.add(answer);           
 
         radio.addEventListener("change", ()=>{
           checked = true;
@@ -475,7 +489,7 @@ function renderQuestion(){
           })
 
           cards.forEach((card)=>{
-            if(card.id == radio.id){
+            if(radio.classList.contains(card.id)){
             currentCard = card;
           }})
 
@@ -544,7 +558,7 @@ function startTimer(){
       disableQuiz()
     }
   }
-  }, 700);
+  }, 1000);
 }
 
 
@@ -581,9 +595,9 @@ function checkErr(){
   }
 }
 function clearRadios(){
-            let radios = document.querySelectorAll(`input[type = "radio"]`)
-            radios.forEach(radio =>{
-                radio.checked = false;
+  let radios = document.querySelectorAll(`input[type = "radio"]`)
+  radios.forEach(radio =>{
+  radio.checked = false;
             })
         }
 
