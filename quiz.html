@@ -193,10 +193,19 @@
     justify-content: center;
     margin-left: 4px;
 }
+i{
+
+  padding-left: 20px;
+  justify-self: left;
+}
+i:hover{
+  cursor: pointer;
+}
     </style>
 </head>
 <body>
     <header>
+      <i class="fa-solid fa-chevron-left">Previous</i>
       <p class="index-tracker"></p>
       <div class="score-tracker">
         score: 0/10</div>
@@ -219,21 +228,35 @@
     </div>
     
 <script>
+
   loadData();
+    let userName = localStorage.getItem("userName");
+    let currentPLayer = usersData.find(player => player.name === userName);
+    let choosenSubject = localStorage.getItem("choosenSubject");
+    
+
+  if(!choosenSubject && !userName){
+   document.body.innerHTML = "";
+   let errorMsg = document.createElement("h1");
+   errorMsg.textContent = "ERROR";
+   errorMsg.style.color = "red";
+   let link = document.createElement("a");
+    link.textContent = "Take Quiz";
+    link.href = "index.html";   
+   document.body.append(errorMsg, link)  
+  }
+  else{
     let filteredQuestions = [];
     let currentIndex = 0;
     let score = 0;
     let timerInterval = null;
     let timeLeft = 30;
-    let userName = localStorage.getItem("userName")
-    let currentPLayer = usersData.find(player => player.name === userName);
-    // currentPLayer.score = score;
-    // saveData();
     const timer = document.querySelector(".circle")
     let container = document.querySelector(".container");
     const nextBtn = document.querySelector(".next");
     let submitBtn = document.querySelector(".submit");
     let checked = false;
+
     let quizData = [
   {
     title: "Which country is the only team to have played in every single FIFA World Cup tournament?",
@@ -421,8 +444,6 @@
   }
 ];
 
-
-
 filteredQuestions = quizData.filter(question=> question.subject == localStorage.getItem("choosenSubject"));
  
 function updateIndex(){
@@ -431,7 +452,6 @@ function updateIndex(){
      submitBtn.classList.add("next");
      submitBtn.style.display = "inline"
      nextBtn.style.display = "none";
-
     }
 }
 
@@ -472,7 +492,7 @@ function renderQuestion(){
         let radio = document.createElement("input");            
         radio.type = "radio";            
         radio.name = "answer" 
-        radio.classList.add(answer);           
+        radio.id = answer;           
 
         radio.addEventListener("change", ()=>{
           checked = true;
@@ -489,7 +509,7 @@ function renderQuestion(){
           })
 
           cards.forEach((card)=>{
-            if(radio.classList.contains(card.id)){
+            if(card.id == radio.id){
             currentCard = card;
           }})
 
@@ -583,7 +603,6 @@ function disableQuiz(){
     }
   })
   checked = true;
-  
 }
 
 function checkErr(){
@@ -596,9 +615,9 @@ function checkErr(){
   }
 }
 function clearRadios(){
-  let radios = document.querySelectorAll(`input[type = "radio"]`)
-  radios.forEach(radio =>{
-  radio.checked = false;
+            let radios = document.querySelectorAll(`input[type = "radio"]`)
+            radios.forEach(radio =>{
+                radio.checked = false;
             })
         }
 
@@ -617,10 +636,14 @@ nextBtn.addEventListener("click", ()=>{
 
 })
 
+let previous = document.querySelector("i");
+previous.addEventListener("click", ()=>{
+  window.location.href = "welcome.html"
+})
+
 showIndex();
 renderQuestion();
-
-
+  }
 
 </script>
 </body>
