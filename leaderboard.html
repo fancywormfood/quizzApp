@@ -219,8 +219,8 @@
     <script>
         loadData();
         let userName = localStorage.getItem("userName");
-        let choosenSubject = localStorage.getItem("choosenSubject");
-        if(!userName && !choosenSubject){
+        let chosenSubject = localStorage.getItem("chosenSubject");
+        if(!userName && !chosenSubject){
             document.body.innerHTML = "";
             let errorMsg = document.createElement("h1");
             errorMsg.textContent = "ERROR";
@@ -237,7 +237,7 @@
         
 
         filteredPlayers = playersData.filter(player=>
-            player.quizSubject === choosenSubject
+            player.quizSubject === chosenSubject
         )
 
         const sortedPlayers = filteredPlayers.sort((a, b) => b.score - a.score).slice(0,7);

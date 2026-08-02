@@ -232,10 +232,10 @@ i:hover{
   loadData();
     let userName = localStorage.getItem("userName");
     let currentPLayer = usersData.find(player => player.name === userName);
-    let choosenSubject = localStorage.getItem("choosenSubject");
+    let chosenSubject = localStorage.getItem("chosenSubject");
     
 
-  if(!choosenSubject && !userName){
+  if(!chosenSubject && !userName){
    document.body.innerHTML = "";
    let errorMsg = document.createElement("h1");
    errorMsg.textContent = "ERROR";
@@ -445,7 +445,7 @@ i:hover{
   }
 ];
 
-filteredQuestions = quizData.filter(question=> question.subject == localStorage.getItem("choosenSubject"));
+filteredQuestions = quizData.filter(question=> question.subject == localStorage.getItem("chosenSubject"));
  
 function updateIndex(){
     currentIndex++
@@ -530,10 +530,10 @@ function renderQuestion(){
           disableOtherChoices(radio);
           })
 
-          function disableOtherChoices(choosenRadio){
+          function disableOtherChoices(chosenRadio){
               let radios = document.querySelectorAll(`input[type = "radio"]`);
               radios.forEach(rad =>{
-                if(rad.id !== choosenRadio.id){
+                if(rad.id !== chosenRadio.id){
                   rad.disabled = true   
                 }
               })

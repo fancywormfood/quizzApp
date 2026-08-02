@@ -190,7 +190,7 @@
         let viewBoardBtn = document.querySelector(".view");
         let startBtn = document.querySelector(".go");
         let cards = document.querySelector(".cards")
-        let choosenSubject = "";
+        let chosenSubject = "";
         let leaderboard = document.querySelector(".view");
 
         nameP.append(userName + "!");
@@ -209,8 +209,8 @@
                 radio.id = subject.title;
                 radio.addEventListener("change", ()=>{
                     if(radio.checked){
-                        choosenSubject = radio.id;
-                        saveChoosenSubject();
+                        chosenSubject = radio.id;
+                        savechosenSubject();
                         leaderboard.style.display = "block"; 
                     }
                 })
@@ -232,8 +232,8 @@
             })
         }
 
-        function saveChoosenSubject(){
-            localStorage.setItem("choosenSubject", choosenSubject)
+        function savechosenSubject(){
+            localStorage.setItem("chosenSubject", chosenSubject)
         }
         function saveSubjects(){
             localStorage.setItem("List", JSON.stringify(subjectList));
@@ -249,12 +249,12 @@
             let errorMsg = document.querySelector(".error-msg p");
             let errorMsgDiv = document.querySelector(".error-msg");   
             let radios = document.querySelectorAll("input");        
-            if(choosenSubject){
-                currentPLayer.quizSubject = choosenSubject;
+            if(chosenSubject){
+                currentPLayer.quizSubject = chosenSubject;
                 currentPLayer.score = 0;
                 saveData()
                 errorMsg.style.display = "none"
-                saveChoosenSubject();
+                savechosenSubject();
                 window.location.href = "quiz.html"
                 radios.forEach(radio=>{
                     radio.checked = false;
@@ -262,7 +262,7 @@
             }
             else{
                 errorMsg.style.display = "flex";
-                saveChoosenSubject()              
+                savechosenSubject()              
             }
         })
         viewBoardBtn.addEventListener("click", ()=>{
