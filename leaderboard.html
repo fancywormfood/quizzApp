@@ -140,9 +140,16 @@
         .hidden{
             display: none;
         }
+        header{
+            display: flex;
+            justify-items: start;
+        }
     </style>
 </head>
 <body>
+    <header>
+        <i class="fa-solid fa-chevron-left">Previous</i>
+    </header>
     <div class="leader-board">
         <div class="profile left hidden">
             <div class="avatar second">
@@ -220,7 +227,7 @@
         loadData();
         let userName = localStorage.getItem("userName");
         let chosenSubject = localStorage.getItem("chosenSubject");
-        if(!userName && !chosenSubject){
+        if(!userName || !chosenSubject){
             document.body.innerHTML = "";
             let errorMsg = document.createElement("h1");
             errorMsg.textContent = "ERROR";

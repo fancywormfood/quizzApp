@@ -235,7 +235,7 @@ i:hover{
     let chosenSubject = localStorage.getItem("chosenSubject");
     
 
-  if(!chosenSubject && !userName){
+  if(!chosenSubject || !userName){
    document.body.innerHTML = "";
    let errorMsg = document.createElement("h1");
    errorMsg.textContent = "ERROR";
