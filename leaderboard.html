@@ -262,8 +262,9 @@
 
         if(!topPlayers.length){
             document.body.innerHTML = ""
-            let userMessage = document.createElement("h1");
+            let userMessage = document.createElement("a");
             userMessage.textContent = "No Users. Please Start by taking the test"
+            userMessage.href = "welcome.html";
             document.body.append(userMessage);
         }
         else{
