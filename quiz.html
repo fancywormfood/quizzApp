@@ -489,11 +489,9 @@ function renderQuestion(){
         let answerCard = document.createElement("div");            
         answerCard.classList.add("answer-card");            
         answerCard.textContent = answer;         
-        answerCard.dataset.index = answer;
         let radio = document.createElement("input");            
         radio.type = "radio";            
-        radio.name = "answer" 
-        radio.dataset.index = answer;           
+        radio.name = "answer"           
 
         radio.addEventListener("change", ()=>{
           checked = true;
@@ -504,39 +502,27 @@ function renderQuestion(){
           let currentCard = cards[i];
           let correctCard = cards[correctIndex];
 
-          cards.forEach(card=>{
-            if
-            (card.id == currentQuestion.correct){
-              correctCard = card;
-            }
-          })
-
-          cards.forEach((card)=>{
-            if(card.id == radio.id){
-            currentCard = card;
-          }})
-
-          if(radio.checked && radio.id == currentQuestion.correct){
+          if(radio.checked && i == correctIndex){
             radio.classList.add("correct-input");
             currentCard.classList.add("correct");
             score++;
             updateScore();
           }
-          else if(radio.checked && radio.id !== currentQuestion.correct){
+
+          else if(radio.checked && i !== correctIndex){
             radio.classList.add("incorrect-input");
             currentCard.classList.add("incorrect");
-            correctCard.classList.add("correct-highlight");
-            
+            correctCard.classList.add("correct-highlight");           
           }
 
-          disableOtherChoices(radio);
+          disableOtherChoices(i);
           })
 
-          function disableOtherChoices(chosenRadio){
+          function disableOtherChoices(chosenIndex){
               let radios = document.querySelectorAll(`input[type = "radio"]`);
-              radios.forEach(rad =>{
-                if(rad.id !== chosenRadio.id){
-                  rad.disabled = true   
+              radios.forEach((rad, radioIndex) =>{
+                if(radioIndex !== chosenIndex){
+                  rad.disabled = true;   
                 }
               })
           }
@@ -588,16 +574,17 @@ function startTimer(){
 function disableQuiz(){
   let radios = document.querySelectorAll(`input[type = "radio"]`);
   let cards = document.querySelectorAll(".answer-card");
-  let correctCard = "";
+  let correctIndex = filteredQuestions[currentIndex].answers.indexOf(filteredQuestions[currentIndex].correct);
+  let correctCard = filteredQuestions[currentIndex].answers[correctIndex];
 
-  cards.forEach(card=>{
-    if(card.id == filteredQuestions[currentIndex].correct){
+  cards.forEach((card, i)=>{
+    if(i == correctIndex){
       correctCard = card;
       card.classList.add("correct");
     }
   })
-  radios.forEach(radio=>{
-    if(radio.id == correctCard.id){
+  radios.forEach((radio, i)=>{
+    if(i == correctIndex){
       radio.checked = true
       radio.classList.add("correct-input")
     }
