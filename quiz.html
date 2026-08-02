@@ -485,22 +485,24 @@ function renderQuestion(){
       let answersDiv = document.createElement("div"); 
       answersDiv.classList.add("answers");         
 
-        currentQuestion.answers.forEach(answer=>{
+        currentQuestion.answers.forEach((answer, i)=>{
         let answerCard = document.createElement("div");            
         answerCard.classList.add("answer-card");            
         answerCard.textContent = answer;         
-        answerCard.id = answer;
+        answerCard.dataset.index = answer;
         let radio = document.createElement("input");            
         radio.type = "radio";            
         radio.name = "answer" 
-        radio.id = answer;           
+        radio.dataset.index = answer;           
 
         radio.addEventListener("change", ()=>{
           checked = true;
           checkErr()
-          let currentCard = "";
-          let correctCard = "";
+
           let cards = document.querySelectorAll(".answer-card");
+          let correctIndex = currentQuestion.answers.indexOf(currentQuestion.correct);
+          let currentCard = cards[i];
+          let correctCard = cards[correctIndex];
 
           cards.forEach(card=>{
             if
